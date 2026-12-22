@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "satellite-portfolio"
+version = "0.1.0"
+dependencies = [
+  "numpy>=2.5.0",
+  "skyfield>=1.50",
+  "sgp4>=2.13,",
+  "matplotlib>=3.10.0",
+]
+requires-python = ">=3.12"
+authors = [
+  {name = "Javier Dominguez"},
+]
+
+description = "Mini-simulador de constelación con un escenario de defensa"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E.*"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python"
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest",
+    "ruff",
+]
+
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+markers = [ "network: tests que necesitan internet"]
+addopts = ["--strict-markers", "-m" ,"not network"]
+testpaths = [
+    "tests"]
